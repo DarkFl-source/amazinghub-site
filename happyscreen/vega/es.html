@@ -7,9 +7,9 @@ li{margin:.3em 0} .muted{color:#aaa}
 <body><main>
 <p class="lang"><a href="index.html">English</a> · <a href="pt-BR.html">Português</a> · <a href="es.html">Español</a> · <a href="ja.html">日本語</a> · <a href="zh-TW.html">繁體中文</a></p>
 <h1>Política de Privacidad de HappyScreen para Fire TV con Vega</h1>
-<p class="muted">Última actualización: 8 de diciembre de 2026</p>
+<p class="muted">Última actualización: 10 de diciembre de 2026</p>
 <p>Esta política se aplica a HappyScreen en los dispositivos Fire TV con el sistema Vega.</p>
-<p>HappyScreen muestra en la TV, como una presentación, las fotos y los videos que envías desde el teléfono, con tu propia música de fondo. No tiene servidores y no pide una cuenta. Lo que envías se guarda solo en tu TV.</p>
+<p>HappyScreen muestra en la TV, como una presentación, las fotos y los videos que envías desde el teléfono o eliges en Google Fotos, con tu propia música de fondo. No tiene servidores. Solo pide una cuenta, la de Google, si usas Google Fotos. Lo que envías se guarda solo en tu TV.</p>
 
 <h2>1. Qué recibe y guarda la app</h2>
 <ul>
@@ -29,23 +29,36 @@ li{margin:.3em 0} .muted{color:#aaa}
 <li>Si dejas que los invitados envíen, sus archivos también se guardan en tu TV.</li>
 </ul>
 
-<h2>3. Lo que la app no hace</h2>
+<h2>3. Google Fotos</h2>
+<p>Usar Google Fotos es opcional. Si solo envías desde el teléfono, no necesitas una cuenta.</p>
+<ul>
+<li><strong>Solo lo que eliges.</strong> La app usa la Google Photos Picker API con el permiso <code>photospicker.mediaitems.readonly</code>. Da acceso <em>solo</em> a las fotos y los videos que eliges en cada selección, en el teléfono. La app no ve el resto de tu biblioteca.</li>
+<li><strong>Lo que recibe la app</strong> de cada elemento elegido: el archivo (la foto en tamaño de TV, el video y una imagen pequeña de él), el tipo, la fecha y las medidas, para mostrar la presentación y ordenarla.</li>
+<li><strong>Directo de Google a la TV.</strong> Los elementos se descargan de Google a la TV por una conexión cifrada (HTTPS) y se guardan solo en la TV, como los enviados desde el teléfono. Nada pasa por servidores nuestros.</li>
+<li><strong>La credencial de acceso</strong> (un token de actualización de Google) se guarda en la TV, en el almacenamiento de la app, para que no tengas que conectar cada vez. No sale de la TV, salvo hacia el propio Google.</li>
+<li><strong>El inicio de sesión.</strong> Para conectar, el teléfono pasa por una página de HappyScreen (<code>amazinghub.app/happyscreen/oauth/callback.html</code>) que solo reenvía la respuesta de Google a tu TV, por la red de tu casa. No guarda nada ni lo envía a otro lugar. El código que pasa por ella solo funciona junto con un secreto que nunca sale de la TV (PKCE).</li>
+<li><strong>Borrar una foto en Google Fotos</strong> no cambia una presentación que ya está en la TV. Para quitar la foto de la TV, quítala de la presentación.</li>
+</ul>
+<p>El uso y la transferencia a cualquier otra app de la información recibida de las API de Google se ajustan a la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de Datos del Usuario de los Servicios de API de Google</a>, incluidos los requisitos de Uso Limitado. HappyScreen no usa datos de Google para crear, entrenar ni mejorar modelos de inteligencia artificial, ni los envía a servicios de IA.</p>
+
+<h2>4. Lo que la app no hace</h2>
 <p>No muestra anuncios, no te rastrea, no recopila estadísticas de uso y no vende ni comparte tus datos.</p>
 
-<h2>4. Compra de la versión completa</h2>
+<h2>5. Compra de la versión completa</h2>
 <p>Amazon vende la versión completa y procesa el pago. La app solo consulta a Amazon el precio y si la compra existe, y guarda en la TV si la versión completa está desbloqueada. No recibe datos de tarjetas. Consulta el <a href="https://www.amazon.com/privacy">Aviso de Privacidad de Amazon</a>, que también se aplica al propio Fire TV.</p>
 
-<h2>5. Cómo borrar</h2>
+<h2>6. Cómo borrar</h2>
 <ul>
 <li>Quitar una foto o un video, o eliminar una presentación, borra esos archivos de la TV.</li>
 <li>Eliminar una canción, o una carpeta con sus canciones, borra esos archivos de la TV.</li>
+<li><strong>Ajustes → Cuenta de Google Fotos → Desconectar cuenta</strong> borra de la TV la credencial de Google y pide a Google que cancele el acceso de HappyScreen. También puedes cancelar el acceso en <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Las presentaciones siguen en la TV.</li>
 <li>Desinstalar la app borra todo lo que guardó en la TV.</li>
 </ul>
 <p>Nada de esto afecta a los archivos de tu teléfono.</p>
 
-<h2>6. Niños</h2>
+<h2>7. Niños</h2>
 <p>HappyScreen no está dirigida a niños.</p>
 
-<h2>7. Cambios y contacto</h2>
+<h2>8. Cambios y contacto</h2>
 <p>Si esta política cambia, el texto nuevo aparece en esta página, con la fecha. Dudas: <a href="mailto:contact@amazinghub.app">contact@amazinghub.app</a>.</p>
 </main></body></html>

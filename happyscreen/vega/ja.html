@@ -7,9 +7,9 @@ li{margin:.3em 0} .muted{color:#aaa}
 <body><main>
 <p class="lang"><a href="index.html">English</a> · <a href="pt-BR.html">Português</a> · <a href="es.html">Español</a> · <a href="ja.html">日本語</a> · <a href="zh-TW.html">繁體中文</a></p>
 <h1>Vega OS 搭載 Fire TV 向け HappyScreen プライバシーポリシー</h1>
-<p class="muted">最終更新日：2026 年 12 月 8 日</p>
+<p class="muted">最終更新日：2026 年 12 月 10 日</p>
 <p>このポリシーは、Vega OS を搭載した Fire TV の HappyScreen に適用されます。</p>
-<p>HappyScreen は、スマートフォンから送った写真や動画を、好きな音楽と一緒にテレビでスライドショーとして表示します。サーバーを持たず、アカウントも必要ありません。送ったものはテレビの中だけに保存されます。</p>
+<p>HappyScreen は、スマートフォンから送った写真や動画、または Google フォトで選んだ写真や動画を、好きな音楽と一緒にテレビでスライドショーとして表示します。サーバーは持ちません。アカウント（Google アカウント）が必要なのは、Google フォトを使う場合だけです。送ったものはテレビの中だけに保存されます。</p>
 
 <h2>1. アプリが受け取り、保存するもの</h2>
 <ul>
@@ -29,23 +29,36 @@ li{margin:.3em 0} .muted{color:#aaa}
 <li>ゲストが送ったファイルも、あなたのテレビに保存されます。</li>
 </ul>
 
-<h2>3. アプリが行わないこと</h2>
+<h2>3. Google フォト</h2>
+<p>Google フォトの利用は任意です。スマートフォンから送るだけなら、アカウントは必要ありません。</p>
+<ul>
+<li><strong>選んだものだけ。</strong>アプリは <code>photospicker.mediaitems.readonly</code> の権限で Google Photos Picker API を使います。アクセスできるのは、スマートフォンでその都度選んだ写真と動画<em>だけ</em>です。ライブラリのほかの部分は見えません。</li>
+<li><strong>アプリが受け取るもの</strong>（選んだ項目ごと）：ファイル（テレビサイズの写真、動画とその小さな画像）、種類、日付、サイズ。スライドショーの表示と並べ替えに使います。</li>
+<li><strong>Google からテレビへ直接。</strong>項目は暗号化された接続（HTTPS）で Google からテレビにダウンロードされ、スマートフォンから送ったものと同じく、テレビの中だけに保存されます。当社のサーバーは経由しません。</li>
+<li><strong>アクセスの認証情報</strong>（Google の更新トークン）は、毎回接続しなくて済むよう、テレビのアプリ用の保存領域に保存されます。Google 自身へ送る場合を除き、テレビの外には出ません。</li>
+<li><strong>ログイン。</strong>接続のとき、スマートフォンは HappyScreen のページ（<code>amazinghub.app/happyscreen/oauth/callback.html</code>）を通ります。このページは Google の応答を家庭内ネットワークでテレビに渡すだけで、何も保存せず、ほかの場所にも送りません。ここを通るコードは、テレビから出ない秘密の値（PKCE）と組み合わせたときだけ使えます。</li>
+<li><strong>Google フォトで写真を削除</strong>しても、テレビにあるスライドショーは変わりません。テレビから消すには、スライドショーから写真を外してください。</li>
+</ul>
+<p>Google API から受け取った情報の HappyScreen による使用、およびほかのアプリへの転送は、限定的使用の要件を含む <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API サービスのユーザーデータに関するポリシー</a>に従います。HappyScreen は、Google のデータを AI モデルの作成、学習、改善に使わず、AI サービスにも送りません。</p>
+
+<h2>4. アプリが行わないこと</h2>
 <p>広告の表示、トラッキング、利用統計の収集、データの販売や共有は行いません。</p>
 
-<h2>4. フルバージョンの購入</h2>
+<h2>5. フルバージョンの購入</h2>
 <p>フルバージョンの販売と支払いの処理は Amazon が行います。アプリは価格と購入の有無だけを Amazon に確認し、フルバージョンが有効かどうかをテレビに保存します。カード情報は受け取りません。Fire TV 本体にも適用される <a href="https://www.amazon.com/privacy">Amazon のプライバシー規約</a>もご覧ください。</p>
 
-<h2>5. 削除の方法</h2>
+<h2>6. 削除の方法</h2>
 <ul>
 <li>写真や動画を外すか、スライドショーを削除すると、そのファイルがテレビから削除されます。</li>
 <li>曲を削除するか、フォルダを曲ごと削除すると、そのファイルがテレビから削除されます。</li>
+<li><strong>設定 → Google フォトのアカウント → アカウントの接続を解除</strong>を選ぶと、Google の認証情報がテレビから削除され、HappyScreen のアクセスを取り消すよう Google に依頼します。<a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> でもアクセスを取り消せます。スライドショーはテレビに残ります。</li>
 <li>アプリをアンインストールすると、アプリがテレビに保存したものはすべて削除されます。</li>
 </ul>
 <p>いずれの場合も、スマートフォンのファイルには影響しません。</p>
 
-<h2>6. お子様</h2>
+<h2>7. お子様</h2>
 <p>HappyScreen は子ども向けのアプリではありません。</p>
 
-<h2>7. 変更とお問い合わせ</h2>
+<h2>8. 変更とお問い合わせ</h2>
 <p>このポリシーを変更した場合は、新しい内容を日付とともにこのページに掲載します。お問い合わせ：<a href="mailto:contact@amazinghub.app">contact@amazinghub.app</a></p>
 </main></body></html>

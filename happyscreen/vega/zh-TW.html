@@ -7,9 +7,9 @@ li{margin:.3em 0} .muted{color:#aaa}
 <body><main>
 <p class="lang"><a href="index.html">English</a> · <a href="pt-BR.html">Português</a> · <a href="es.html">Español</a> · <a href="ja.html">日本語</a> · <a href="zh-TW.html">繁體中文</a></p>
 <h1>HappyScreen 隱私權政策（搭載 Vega 系統的 Fire TV）</h1>
-<p class="muted">最後更新：2026 年 12 月 8 日</p>
+<p class="muted">最後更新：2026 年 12 月 10 日</p>
 <p>本政策適用於搭載 Vega 系統的 Fire TV 裝置上的 HappyScreen。</p>
-<p>HappyScreen 會把你從手機傳送的相片和影片，搭配你自己的背景音樂，在電視上以幻燈片播放。它沒有伺服器，也不需要帳號。你傳送的內容只存放在你的電視上。</p>
+<p>HappyScreen 會把你從手機傳送、或在 Google 相簿中選擇的相片和影片，搭配你自己的背景音樂，在電視上以幻燈片播放。它沒有伺服器。只有在使用 Google 相簿時，才需要帳號（你的 Google 帳戶）。你傳送的內容只存放在你的電視上。</p>
 
 <h2>1. 應用程式接收和儲存的內容</h2>
 <ul>
@@ -29,23 +29,36 @@ li{margin:.3em 0} .muted{color:#aaa}
 <li>如果你讓賓客傳送檔案，他們的檔案也會存放在你的電視上。</li>
 </ul>
 
-<h2>3. 應用程式不會做的事</h2>
+<h2>3. Google 相簿</h2>
+<p>使用 Google 相簿是選擇性的。只從手機傳送的話，不需要帳號。</p>
+<ul>
+<li><strong>只有你選的內容。</strong>應用程式以 <code>photospicker.mediaitems.readonly</code> 權限使用 Google Photos Picker API，<em>只</em>能存取你每次在手機上選擇的相片和影片，看不到相簿庫中的其他內容。</li>
+<li><strong>應用程式收到的內容</strong>（每個選擇的項目）：檔案（電視大小的相片、影片及其小圖）、類型、日期和尺寸，用來播放幻燈片並排序。</li>
+<li><strong>從 Google 直接到電視。</strong>項目透過加密連線（HTTPS）從 Google 下載到電視，和從手機傳送的內容一樣，只存放在電視上，不經過我們的伺服器。</li>
+<li><strong>存取憑證</strong>（Google 的更新權杖）存放在電視上的應用程式儲存空間，讓你不必每次都連線。除了傳給 Google 本身之外，不會離開電視。</li>
+<li><strong>登入。</strong>連線時，手機會經過 HappyScreen 的頁面（<code>amazinghub.app/happyscreen/oauth/callback.html</code>），此頁面只會在家中網路內把 Google 的回應轉給你的電視，不會儲存任何內容，也不會傳送到其他地方。經過此頁面的代碼，必須搭配永遠不會離開電視的密鑰（PKCE）才能使用。</li>
+<li><strong>在 Google 相簿中刪除相片</strong>，不會改變電視上已有的幻燈片。要從電視上移除，請從幻燈片中移除該相片。</li>
+</ul>
+<p>HappyScreen 對從 Google API 取得的資訊之使用及傳輸至其他應用程式，將遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 服務使用者資料政策</a>，包括「有限使用」規定。HappyScreen 不會使用 Google 資料來建立、訓練或改進人工智慧模型，也不會將其傳送給 AI 服務。</p>
+
+<h2>4. 應用程式不會做的事</h2>
 <p>不顯示廣告、不追蹤你、不收集使用統計資料，也不出售或分享你的資料。</p>
 
-<h2>4. 購買完整版</h2>
+<h2>5. 購買完整版</h2>
 <p>完整版由 Amazon 販售並處理付款。應用程式只會向 Amazon 查詢價格和購買紀錄是否存在，並在電視上記錄完整版是否已解鎖。它不會收到信用卡資料。請參閱 <a href="https://www.amazon.com/privacy">Amazon 隱私權聲明</a>，該聲明也適用於 Fire TV 本身。</p>
 
-<h2>5. 如何刪除</h2>
+<h2>6. 如何刪除</h2>
 <ul>
 <li>移除相片或影片，或刪除幻燈片，會從電視上刪除這些檔案。</li>
 <li>刪除歌曲，或連同歌曲一起刪除資料夾，會從電視上刪除這些檔案。</li>
+<li><strong>設定 → Google 相簿帳戶 → 中斷帳戶連線</strong>會從電視刪除 Google 的憑證，並請 Google 取消 HappyScreen 的存取權。你也可以在 <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> 取消存取權。幻燈片會留在電視上。</li>
 <li>解除安裝應用程式，會刪除它存放在電視上的所有內容。</li>
 </ul>
 <p>以上操作都不會影響你手機上的檔案。</p>
 
-<h2>6. 兒童</h2>
+<h2>7. 兒童</h2>
 <p>HappyScreen 並非以兒童為對象。</p>
 
-<h2>7. 變更與聯絡方式</h2>
+<h2>8. 變更與聯絡方式</h2>
 <p>如果本政策有所變更，新的內容會連同日期公布在本頁。如有疑問：<a href="mailto:contact@amazinghub.app">contact@amazinghub.app</a></p>
 </main></body></html>
