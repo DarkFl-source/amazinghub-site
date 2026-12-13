@@ -29,9 +29,9 @@ li{margin:.35em 0} .muted{color:#aaa}
 <h2>2. Coleta e Tratamento de Dados (LGPD)</h2>
 <ul>
   <li><strong>Sem cadastro e sem senha:</strong> o aplicativo não exige criação de conta, login ou envio de documentos.</li>
-  <li><strong>Consulta pública por CPF:</strong> o número de CPF informado pelo usuário é encaminhado de forma transitória e criptografada (HTTPS) apenas para consulta em tempo real à API pública do Portal da Transparência. <strong>Não armazenamos, não vendemos e não registramos CPF em logs nem em banco de dados em nossos servidores.</strong></li>
-  <li><strong>Armazenamento apenas local no aparelho:</strong> o final do NIS selecionado, o estado/cidade escolhidos e o cache temporário de consultas ficam salvos exclusivamente no dispositivo do usuário e podem ser apagados a qualquer momento com 1 toque ou desinstalando o aplicativo.</li>
-  <li><strong>Revendas credenciadas:</strong> a listagem de pontos de troca contém exclusivamente dados públicos de Pessoas Jurídicas (CNPJ, razão social, nome fantasia, endereço e telefone comercial).</li>
+  <li><strong>Consulta pública por CPF:</strong> o número de CPF informado pelo usuário é encaminhado de forma transitória e criptografada (HTTPS), no corpo da requisição e nunca no endereço (URL), apenas para consulta em tempo real à API pública do Portal da Transparência. <strong>Não armazenamos, não vendemos e não registramos CPF em logs nem em banco de dados em nossos servidores.</strong></li>
+  <li><strong>Armazenamento apenas local no aparelho:</strong> o tamanho da família, o mês do último vale recebido, os alertas, o estado/cidade selecionados e o cache temporário de consultas ficam salvos exclusivamente no dispositivo do usuário (sem cópia de backup em nuvem). As datas dos alertas são calculadas no próprio aparelho e nada disso é enviado aos nossos servidores. Esses dados podem ser apagados a qualquer momento com 1 toque ou desinstalando o aplicativo.</li>
+  <li><strong>Revendas credenciadas:</strong> a listagem de pontos de troca contém exclusivamente dados públicos de Pessoas Jurídicas (CNPJ, razão social, nome fantasia, endereço e telefone comercial). Números de CPF que constem na razão social de microempreendedores individuais (MEI) são removidos.</li>
 </ul>
 
 <h2>3. Permissões do Dispositivo</h2>
