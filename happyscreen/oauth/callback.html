@@ -10,25 +10,29 @@
          align-items:center; justify-content:center; margin:0; padding:16px; text-align:center; }
   .box { max-width: 420px; }
   a { color:#FFC857; }
+  .btn:not([hidden]) { display:inline-block; margin-top:16px; padding:16px 28px; border-radius:12px; background:#FFC857;
+         color:#1B1530; font-weight:bold; text-decoration:none; }
 </style>
 </head>
 <body>
 <div class="box">
   <h1>HappyScreen</h1>
   <p id="msg"></p>
+  <a id="back" class="btn" hidden></a>
 </div>
 <script>
-// Esta página só repassa a resposta do Google para a TV na rede local.
+// Esta página só repassa a resposta do Google para a TV na rede local, ou para o app no próprio celular.
 // Ela não guarda nada e não envia nada para nenhum outro servidor.
 // O "code" sozinho é inútil: a TV precisa do code_verifier (PKCE), que nunca sai dela.
 (function () {
-  // Spec 009: mensagens nos 5 idiomas do app, pelo idioma do navegador (padrão: inglês).
+  // Spec 009: mensagens nos 6 idiomas do app, pelo idioma do navegador (padrão: inglês).
   var T = {
-    pt: ['Enviando a autorização para a sua TV…', 'Não foi possível identificar a TV. Volte para a TV e tente de novo.'],
-    en: ['Sending the authorization to your TV…', 'Could not identify the TV. Go back to the TV and try again.'],
-    es: ['Enviando la autorización a tu TV…', 'No se pudo identificar la TV. Vuelve a la TV e inténtalo de nuevo.'],
-    ja: ['テレビに認可を送信しています…', 'テレビを特定できませんでした。テレビに戻って、もう一度お試しください。'],
-    zh: ['正在將授權傳送到你的電視…', '無法識別電視。請回到電視再試一次。']
+    pt: ['Enviando a autorização para o HappyScreen…', 'Não deu para concluir. Volte ao HappyScreen e tente de novo.', 'Falta só voltar ao app para concluir.', 'Voltar ao HappyScreen'],
+    en: ['Sending the authorization to HappyScreen…', 'Could not finish. Go back to HappyScreen and try again.', 'Just go back to the app to finish.', 'Back to HappyScreen'],
+    es: ['Enviando la autorización a HappyScreen…', 'No se pudo completar. Vuelve a HappyScreen e inténtalo de nuevo.', 'Solo falta volver a la app para terminar.', 'Volver a HappyScreen'],
+    de: ['Die Autorisierung wird an HappyScreen gesendet…', 'Das hat nicht geklappt. Kehren Sie zu HappyScreen zurück und versuchen Sie es erneut.', 'Kehren Sie zur App zurück, um den Vorgang abzuschließen.', 'Zurück zu HappyScreen'],
+    ja: ['HappyScreen に認可を送信しています…', '完了できませんでした。HappyScreen に戻って、もう一度お試しください。', 'アプリに戻ると完了します。', 'HappyScreen に戻る'],
+    zh: ['正在將授權傳送到 HappyScreen…', '無法完成。請回到 HappyScreen 再試一次。', '回到應用程式即可完成。', '回到 HappyScreen']
   };
   var lang = (navigator.language || 'en').toLowerCase();
   var key = lang.slice(0, 2);
@@ -43,6 +47,21 @@
   try {
     addr = atob(state.slice(0, dot).replace(/-/g, '+').replace(/_/g, '/'));
   } catch (e) { addr = ''; }
+  // Spec 025: login feito no próprio celular ou tablet. Só abre o HappyScreen, nunca outro app.
+  var app = /^app:(app\.happym(?:\.staging)?)$/.exec(addr);
+  if (dot >= 1 && app) {
+    var a = new URLSearchParams();
+    ['code', 'state', 'error'].forEach(function (k) { if (p.get(k)) a.set(k, p.get(k)); });
+    history.replaceState(null, '', location.pathname);
+    var link = 'intent://oauth?' + a.toString() + '#Intent;scheme=happyscreen;package=' + app[1] + ';end';
+    msg.textContent = t[2];
+    var back = document.getElementById('back');
+    back.href = link;
+    back.textContent = t[3];
+    back.hidden = false;
+    location.href = link; // alguns navegadores só abrem o app pelo botão
+    return;
+  }
   // Aceita só endereços de rede local no formato IP:porta.
   var ok = /^(10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}):\d{2,5}$/.test(addr);
   if (dot < 1 || !ok) {
