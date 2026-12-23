@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "br.com.soarremate.app",
+      "sha256_cert_fingerprints": [
+        "A5:CD:12:A5:66:BF:AA:35:14:FD:E5:9F:26:23:9A:EC:AD:88:44:85:65:A5:E7:79:C3:B7:13:A9:38:48:BA:10"
+      ]
+    }
+  }
+]

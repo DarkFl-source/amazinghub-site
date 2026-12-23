@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imóvel do seu alerta — SóArremate</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/marca/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/marca/favicon-32.png"><link rel="apple-touch-icon" href="/marca/apple-touch-icon.png">
+<style>body{font-family:system-ui,sans-serif;background:#1B1530;color:#eee;margin:0;padding:24px;line-height:1.55}main{max-width:760px;margin:0 auto}h1{color:#fff}a{color:#FFC857}.muted{color:#aaa}.hd{display:flex;align-items:center;gap:16px}.hd img{border-radius:24px}.aviso{background:rgba(255,200,87,0.1);border-left:4px solid #FFC857;padding:12px 16px;border-radius:8px;margin:24px 0}.acoes{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}.botao{display:inline-block;padding:14px 22px;border-radius:999px;font-weight:700;text-decoration:none;background:#FFC857;color:#1B1530}.botao.sec{background:transparent;color:#FFC857;border:2px solid #FFC857;padding:12px 20px}[hidden]{display:none!important}</style></head>
+<body><main>
+<div class="hd"><img src="../logo.png" width="96" height="96" alt=""><h1>SóArremate</h1></div>
+<p id="com-codigo" hidden>Você abriu o link do imóvel de código <strong id="codigo"></strong>.</p>
+<p id="sem-codigo">Este link não identifica um imóvel. Confira se ele veio completo do e-mail do alerta.</p>
+<p>Com o aplicativo SóArremate instalado no Android, os links dos alertas abrem direto no imóvel.</p>
+<div class="acoes">
+<a class="botao" id="web" hidden>Ver o imóvel na web</a>
+<a class="botao sec" href="https://play.google.com/store/apps/details?id=br.com.soarremate.app">Instalar pela Google Play</a>
+</div>
+<p class="muted">O aplicativo está em fase de testes na Google Play. Se a loja não o encontrar, use a versão web.</p>
+<div class="aviso"><strong>Aviso de Independência:</strong> App independente da Amazing Hub. <strong>NÃO possui vínculo com a Caixa Econômica Federal, o Banco do Brasil</strong> ou qualquer instituição ofertante. Confira sempre o edital e a matrícula no site oficial antes de ofertar.</div>
+<p class="muted"><a href="../">Sobre o SóArremate</a> · <a href="../privacy/">Política de Privacidade</a> · <a href="mailto:contact@amazinghub.app">contact@amazinghub.app</a></p>
+</main>
+<script>
+// Endereço usado nos e-mails de alerta: não mover esta página nem mudar o parâmetro "codigo".
+(function () {
+  var codigo = (new URLSearchParams(location.search).get('codigo') || '').trim();
+  if (!/^[A-Za-z0-9-]{1,40}$/.test(codigo)) return;
+  document.getElementById('codigo').textContent = codigo;
+  document.getElementById('com-codigo').hidden = false;
+  document.getElementById('sem-codigo').hidden = true;
+  var web = document.getElementById('web');
+  web.href = 'https://meuarremate.contaeletrica.com.br/imovel/' + encodeURIComponent(codigo);
+  web.hidden = false;
+})();
+</script>
+</body></html>
