@@ -12,4 +12,4 @@ Páginas públicas e estáticas da Amazing Hub (GitHub Pages, domínio `amazingh
 - `soarremate/imovel/`: destino dos links de imóvel dos alertas do SóArremate (`?codigo=`), para quem não tem o app.
   E-mails já enviados apontam para cá: não mover nem renomear.
 - `.well-known/assetlinks.json`: autoriza o app SóArremate a abrir esses links (Android App Links). Chaves de assinatura
-  aceitas: a de upload; falta a da Play.
+  aceitas: a da Play e a de upload.
