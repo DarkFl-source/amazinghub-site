@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imóveis da carga — SóArremate</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/marca/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/marca/favicon-32.png"><link rel="apple-touch-icon" href="/marca/apple-touch-icon.png">
+<style>body{font-family:system-ui,sans-serif;background:#1B1530;color:#eee;margin:0;padding:24px;line-height:1.55}main{max-width:760px;margin:0 auto}h1{color:#fff}a{color:#FFC857}.muted{color:#aaa}.hd{display:flex;align-items:center;gap:16px}.hd img{border-radius:24px}.aviso{background:rgba(255,200,87,0.1);border-left:4px solid #FFC857;padding:12px 16px;border-radius:8px;margin:24px 0}.acoes{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}.botao{display:inline-block;padding:14px 22px;border-radius:999px;font-weight:700;text-decoration:none;background:#FFC857;color:#1B1530}.botao.sec{background:transparent;color:#FFC857;border:2px solid #FFC857;padding:12px 20px}[hidden]{display:none!important}</style></head>
+<body><main>
+<div class="hd"><img src="../logo.png" width="96" height="96" alt=""><h1>SóArremate</h1></div>
+<p id="com-lista" hidden>Abrindo os imóveis de <strong id="lugar"></strong> na web.</p>
+<p id="sem-lista">Este link não identifica uma lista. Confira se ele veio completo do relatório da carga.</p>
+<p>Com a versão mais recente do aplicativo SóArremate no Android, os links do relatório abrem direto na lista. A lista da carga exige uma conta de administrador.</p>
+<div class="acoes">
+<a class="botao" id="web" hidden>Ver os imóveis na web</a>
+<a class="botao sec" href="https://play.google.com/store/apps/details?id=br.com.soarremate.app">Instalar pela Google Play</a>
+</div>
+<p class="muted">O aplicativo está em fase de testes na Google Play. Se a loja não o encontrar, use a versão web.</p>
+<div class="aviso"><strong>Aviso de Independência:</strong> App independente da Amazing Hub. <strong>NÃO possui vínculo com a Caixa Econômica Federal, o Banco do Brasil</strong> ou qualquer instituição ofertante. Confira sempre o edital e a matrícula no site oficial antes de ofertar.</div>
+<p class="muted"><a href="../">Sobre o SóArremate</a> · <a href="../privacy/">Política de Privacidade</a> · <a href="mailto:contact@amazinghub.app">contact@amazinghub.app</a></p>
+</main>
+<script>
+// Endereço usado no relatório da carga: não mover esta página nem mudar os parâmetros.
+(function () {
+  var p = new URLSearchParams(location.search);
+  var estado = (p.get('estado') || '').trim(), cidade = (p.get('cidade') || '').trim(), carga = (p.get('carga') || '').trim();
+  if (!/^[A-Z]{2}$/.test(estado) || !/^[^,|]{1,100}$/.test(cidade)) return;
+  if (carga && !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(carga)) return;
+  var q = new URLSearchParams({ busca: '1', estado: estado, cidade: cidade + '|' + estado });
+  if (carga) q.set('etlRunId', carga);
+  document.getElementById('lugar').textContent = cidade + '/' + estado;
+  document.getElementById('com-lista').hidden = false;
+  document.getElementById('sem-lista').hidden = true;
+  var web = document.getElementById('web');
+  web.href = 'https://meuarremate.contaeletrica.com.br/imoveis?' + q;
+  web.hidden = false;
+  location.replace(web.href);
+})();
+</script>
+</body></html>
